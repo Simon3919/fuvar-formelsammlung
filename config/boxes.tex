@@ -1,0 +1,33 @@
+% ============================================================
+%  Boxen
+%    \begin{recipebox}{Titel}  Rezept / Vorgehen  (orange)
+%      ... [breakable]{Titel}  darf ueber Spalten umbrechen
+%    \begin{casebox}{Titel}    Fallunterscheidung (grau)
+%    \begin{warnbox}           Achtung / Falle    (rot)
+%    \begin{tipbox}            Tipp ohne Titel    (orange)
+% ============================================================
+\tcbset{
+  sheetbox/.style={boxrule=0.5pt, arc=1pt,
+    left=2pt, right=2pt, top=1pt, bottom=1pt, coltitle=black},
+  orange/.style={colback=highlightbg, colframe=highlightborder,
+    colbacktitle=highlightbg!80!highlightborder},
+}
+
+\newtcolorbox{recipebox}[2][]{sheetbox, orange,
+  fonttitle=\bfseries, title={#2}, #1}
+
+\newtcolorbox{casebox}[1]{sheetbox, colback=white, colframe=gray,
+  colbacktitle=gray!20, fonttitle=\bfseries\small, title={#1}}
+
+\newtcolorbox{warnbox}{sheetbox, colback=warningbg,
+  colframe=warningborder, fontupper=\small}
+
+\newtcolorbox{tipbox}{sheetbox, orange, fontupper=\small}
+
+\newtcolorbox{tablebox}{sheetbox, colback=white, colframe=gray}
+
+\newtcolorbox{titlebox}{colback=white, colframe=black, boxrule=1pt,
+  arc=2pt, left=4pt, right=4pt, top=4pt, bottom=4pt, halign=center}
+
+\newtcolorbox{appendixbox}{sheetbox, colback=sectbg, colframe=gray,
+  top=4pt, bottom=4pt, left=6pt, fontupper=\large\bfseries}

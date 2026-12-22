@@ -1,0 +1,51 @@
+% ============================================================
+%  FuVar Formelsammlung -- Hauptdatei
+%  Kompilieren:  latexmk FuVar_Formelsammlung.tex
+%
+%  config/    Pakete, Layout, Boxen, Mathe-Makros
+%  sections/  Inhalt, eine Datei pro Kapitel
+%  figures/   TikZ-Grafiken, eine Datei pro Grafik
+%
+%  ACHTUNG: Seitenlimit fuer die Pruefung = 6 Seiten!
+% ============================================================
+\documentclass[10pt,landscape,a4paper]{extarticle}
+
+\input{config/packages}
+\input{config/layout}
+\input{config/boxes}
+\input{config/macros}
+
+\begin{document}
+
+% --- Hauptteil ----------------------------------------------
+\begin{multicols*}{3}
+  \input{sections/00_title}
+  \input{sections/01_differentialrechnung}
+  \input{sections/02_nebenbedingungen}
+  \pagebreak
+  \input{sections/03_algorithmen_ml}
+  \pagebreak
+  \input{sections/04_transformationen}
+  \input{sections/05_integration}
+  \input{sections/06_koordinatensysteme}
+  \input{sections/07_operatoren}
+  \input{sections/08_integralsaetze}
+  \pagebreak
+  \input{sections/09_dgl_maxwell}
+\end{multicols*}
+
+% --- Anhang -------------------------------------------------
+\newpage
+\begin{appendixbox}
+  Anhang: Zusätzliche Methoden \& Identitäten
+\end{appendixbox}
+
+\begin{multicols*}{3}
+  \input{sections/10_vektoren}
+  \input{sections/11_trigonometrie}
+  \input{sections/12_laplace_entwicklung}
+  \input{sections/13_hauptminoren}
+  \input{sections/14_ableitungen_integrale}
+\end{multicols*}
+
+\end{document}

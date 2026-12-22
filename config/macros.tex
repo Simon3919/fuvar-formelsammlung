@@ -1,0 +1,23 @@
+% ============================================================
+%  Notation (nach Dozent) -- hier zentral aendern
+% ============================================================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Hmat}{\mathbf{H}}            % Hesse-Matrix
+\newcommand{\Hbord}{\bar{\mathbf{H}}}     % geraenderte Hesse-Matrix
+\newcommand{\Hminor}[1]{|\bar{H}_{#1}|}   % deren fuehrende Hauptminoren
+\newcommand{\Gmat}{\mathbf{G}}            % metrischer Tensor
+\newcommand{\Lag}{\mathcal{L}}            % Lagrange-Funktion
+
+% --- Operatoren ---------------------------------------------
+\DeclareMathOperator{\rot}{rot}
+\DeclareMathOperator{\sign}{sign}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}          % 1. part. Ableitung
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}     % 2. part. Ableitung
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\mustbe}{\overset{!}{=}}      % "soll gleich sein"
+
+% --- Text ---------------------------------------------------
+\newcommand{\zitat}[1]{\guillemotleft #1\guillemotright}      % statt "..." (babel!)
+
+% --- Engere Matrizen, wenn eine Zeile sonst zu breit wird ---
+\newenvironment{tightmatrix}{\setlength{\arraycolsep}{3.5pt}}{\ignorespacesafterend}

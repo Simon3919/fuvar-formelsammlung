@@ -1,0 +1,31 @@
+\section{Vektoranalysis: Operatoren}
+\label{sec:operatoren}
+
+\begin{warnbox}
+  \textbf{Achtung Notation:} Das Symbol $f_x = \pd{f}{x}$ kennzeichnet eine partielle Ableitung. Hingegen meint $A_x$ bei einem Vektorfeld $\vec{A}$ die $x$-Komponente dieses Vektors, also $\vec{A} = (A_x, A_y, A_z)^T$.
+\end{warnbox}
+
+% ------------------------------------------------------------
+\subsection[Kartesisch]{Kartesisch $(x, y, z)$}
+\textbf{Gradient:} $\nabla f = (\partial_x f, \partial_y f, \partial_z f)^T$ \\
+\textbf{Divergenz:} $\nabla \cdot \vec{A} = \partial_x A_x + \partial_y A_y + \partial_z A_z$ \\
+\textbf{Rotation:} $\rot \vec{A} = \nabla \times \vec{A} = \begin{pmatrix} \partial_y A_z - \partial_z A_y \\ \partial_z A_x - \partial_x A_z \\ \partial_x A_y - \partial_y A_x \end{pmatrix}$ \\
+\textbf{Laplace:} $\Delta f = \nabla \cdot \nabla f = \partial_{xx}f + \partial_{yy}f + \partial_{zz}f$
+
+% ------------------------------------------------------------
+\subsection[Zylindrisch]{Zylindrisch $(r, \varphi, z)$}
+$\nabla f = (\partial_r f, \frac{1}{r}\partial_\varphi f, \partial_z f)^T_{r, \varphi, z}$ \\
+$\nabla \cdot \vec{A} = \frac{1}{r}\partial_r(r A_r) + \frac{1}{r}\partial_\varphi A_\varphi + \partial_z A_z$ \\
+$\nabla \times \vec{A} = \begin{pmatrix} \frac{1}{r}\partial_\varphi A_z - \partial_z A_\varphi \\ \partial_z A_r - \partial_r A_z \\ \frac{1}{r}(\partial_r(r A_\varphi) - \partial_\varphi A_r) \end{pmatrix}_{r, \varphi, z}$ \\
+$\Delta f = \frac{1}{r}\partial_r(r\, \partial_r f) + \frac{1}{r^2}\partial_{\varphi\varphi}f + \partial_{zz}f$
+
+% ------------------------------------------------------------
+\subsection[Sphärisch]{Sphärisch $(r, \theta, \phi)$}
+$\nabla f = (\partial_r f, \frac{1}{r}\partial_\theta f, \frac{1}{r\sin\theta}\partial_\phi f)^T_{r, \theta, \phi}$ \\
+$\nabla \cdot \vec{A} = \frac{1}{r^2}\partial_r(r^2 A_r) + \frac{1}{r\sin\theta}\partial_\theta(\sin\theta\, A_\theta) + \frac{1}{r\sin\theta}\partial_\phi A_\phi$ \\
+$\nabla \times \vec{A} = \begin{pmatrix}
+  \frac{1}{r\sin\theta}(\partial_\theta(\sin\theta\, A_\phi) - \partial_\phi A_\theta) \\
+  \frac{1}{r\sin\theta}\partial_\phi A_r - \frac{1}{r}\partial_r(r A_\phi) \\
+  \frac{1}{r}\partial_r(r A_\theta) - \frac{1}{r}\partial_\theta A_r
+\end{pmatrix}_{r, \theta, \phi}$ \\
+$\Delta f = \frac{1}{r^2}\partial_r(r^2 \partial_r f) + \frac{1}{r^2\sin\theta}\partial_\theta(\sin\theta\, \partial_\theta f) + \frac{1}{r^2\sin^2\theta}\partial_{\phi\phi}f$

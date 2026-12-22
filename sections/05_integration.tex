@@ -1,0 +1,57 @@
+\section{Integration}
+
+% ------------------------------------------------------------
+\subsection{Transformationen von Integralen}
+Beim Wechsel der Variablen $\vec{x} \to \vec{u}$ mit Integrationsgebiet $D \to D'$:
+\[ \iint_D f(\vec{x}) \,dx\,dy = \iint_{D'} f(\vec{x}(\vec{u})) \cdot |\det(J_T)| \,du\,dv \]
+Wobei $J_T$ die Jacobi-Matrix der Transformation $T: \vec{u} \to \vec{x}$ ist.
+
+% ------------------------------------------------------------
+\subsection{Wegintegrale (1. und 2. Art)}
+Kurve $K$ parametrisiert durch $\vec{r}(t)$ für $t \in [t_0, t_1]$. \\
+\textbf{1. Art (Skalares Feld / Reine Länge):}\\
+Da $t \to \vec{r}(t)$ eine $\R^1 \to \R^m$ Transformation ist, gilt für das Längenelement mit der Metrik aus \ref{sub:verzerrung}:
+$ds = \sqrt{\det(\Gmat_{\text{Pfad}})} \,dt = \norm{\dot{\vec{r}}(t)} \,dt$.
+\[ L = \int_K ds = \int_{t_0}^{t_1} \norm{\dot{\vec{r}}} \,dt, \quad \text{Masse: } M = \int_{t_0}^{t_1} \rho(\vec{r}(t)) \, \norm{\dot{\vec{r}}} \,dt \]
+
+\begin{recipebox}{Pfad auf parametrisierter Fläche in 3D}
+  Liegt ein Pfad $t \to (u(t), v(t))$ auf einer Fläche $\vec{x}(u,v)$, greift der \textbf{Verkettungstrick} (\ref{sub:verkettung}): \\
+  Wir substituieren $du = \dot{u}\,dt$ und $dv = \dot{v}\,dt$ in die $ds$-Formel von \ref{sub:verzerrung} und erhalten das resultierende $ds$:
+  \[ ds = \sqrt{g_{11}\dot{u}^2 + 2g_{12}\dot{u}\dot{v} + g_{22}\dot{v}^2} \,dt \]
+\end{recipebox}
+\textbf{2. Art (Arbeit eines Vektorfeldes $\vec{A}$):}
+\[ \int_K \vec{A} \cdot d\vec{r} = \int_{t_0}^{t_1} \vec{A}(\vec{r}(t)) \cdot \dot{\vec{r}}(t) \,dt \]
+
+% ------------------------------------------------------------
+\subsection{Flächenintegrale \& Oberflächen (3D)}
+Fläche parametrisiert durch $\vec{x}(u,v)$ im $\R^3$. Basisvektoren $\vec{x}_u = \partial_u \vec{x}$ und $\vec{x}_v = \partial_v \vec{x}$.
+
+\textbf{1. Art (Skalares Feld $f$ / Reine Fläche / Masse):} \\
+Integriert wird über das \textbf{skalare} Oberflächenelement $dS$. In 3D entspricht $\sqrt{\det(\Gmat)}$ exakt der Norm des Kreuzproduktes:
+$dS = \sqrt{\det(\Gmat)} \,du\,dv = \norm{\vec{x}_u \times \vec{x}_v} \,du\,dv$
+\[ \iint_S f(\vec{x}) \,dS = \iint_{D'} f(\vec{x}(u,v)) \, \norm{\vec{x}_u \times \vec{x}_v} \,du\,dv \]
+\textit{(Tipp: Für reinen Flächeninhalt setze $f(\vec{x}) = 1$)}
+
+\textbf{2. Art (Flussintegral eines Vektorfeldes $\vec{A}$):} \\
+Integriert wird über das \textbf{vektorielle} Element $d\vec{S}$, welches den Normalenvektor enthält.
+$d\vec{S} = (\vec{x}_u \times \vec{x}_v) \,du\,dv$
+\[ \iint_S \vec{A} \cdot d\vec{S} = \iint_{D'} \vec{A}(\vec{x}(u,v)) \cdot (\vec{x}_u \times \vec{x}_v) \,du\,dv \]
+
+% ------------------------------------------------------------
+\subsection{Volumenintegrale}
+$V = \iiint_V dV = \iiint |\det(J)| \,du\,dv\,dw$. \\
+Masse: $M = \iiint_V \rho(x,y,z) \,dV$.
+
+% ------------------------------------------------------------
+\subsection{Integralgrenzen (Normalbereich)}
+Gebiet durch Funktionen begrenzt $\implies$ von \textbf{innen nach aussen} integrieren. Innere Grenzen sind Funktionen, äusserste Grenzen sind konstant!
+
+\begin{recipebox}{Berechnungsvorgehen (3D-Volumen)}
+  \begin{align*}
+    &\iiint_V f(x,y,z) \,dV \\
+    &= \int_{x_1}^{x_2} \left( \int_{y_1(x)}^{y_2(x)} \left[ \int_{z_1(x,y)}^{z_2(x,y)} f(x,y,z) \,dz \right] dy \right) dx
+  \end{align*}
+  \textbf{1. Innere Grenzen $z$:} Von der unteren Funktion zur oberen, abhängig von $x,y$. \\
+  \textbf{2. Mittlere Grenzen $y$:} Von unterer zu oberer Randkurve der 2D-Projektion in die $xy$-Ebene. \\
+  \textbf{3. Äussere Grenzen $x$:} Konstante Minimal- und Maximalwerte der 2D-Projektion in $x$.
+\end{recipebox}

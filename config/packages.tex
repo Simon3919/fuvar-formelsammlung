@@ -1,0 +1,32 @@
+% --- Sprache & Schrift --------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}            % Vektorschrift (scharf beim Drucken/Zoomen)
+\usepackage[ngerman]{babel}
+
+% --- Seite & Layout -----------------------------------------
+\usepackage[left=0.5cm,right=0.5cm,top=0.7cm,bottom=0.7cm]{geometry}
+\usepackage{multicol}
+\usepackage[explicit]{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+
+% --- Mathematik ---------------------------------------------
+\usepackage{amsmath, amssymb, mathtools}
+
+% --- Farben, Boxen, Grafiken --------------------------------
+\usepackage{xcolor}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{matrix, arrows.meta, decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% --- PDF-Lesezeichen & Links (muss zuletzt geladen werden) --
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  pdftitle={Formelsammlung Funktionen mehrerer Variablen},
+  pdfauthor={Simon Widmer}
+}

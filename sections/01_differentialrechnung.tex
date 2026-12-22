@@ -1,0 +1,49 @@
+\section{Differentialrechnung \& Optimierung}
+
+% ------------------------------------------------------------
+\subsection{Gradient, Hesse-Matrix \& Approximation}
+\textbf{Gradient} ($\perp$ zu Niveaulinien/-flächen $f(\vec{x})=c$, zeigt in Richtung des steilsten Anstiegs): \\
+$\nabla f(x,y,z) = \begin{pmatrix} f_x & f_y & f_z \end{pmatrix}^T = \begin{pmatrix} \pd{f}{x} & \pd{f}{y} & \pd{f}{z} \end{pmatrix}^T$
+
+\textbf{Hesse-Matrix $\Hmat$}:
+\[
+  \Hmat_{2\times 2} = \begin{pmatrix} f_{xx} & f_{xy} \\ f_{yx} & f_{yy} \end{pmatrix}, \quad
+  \Hmat_{3\times 3} = \begin{pmatrix} f_{xx} & f_{xy} & f_{xz} \\ f_{yx} & f_{yy} & f_{yz} \\ f_{zx} & f_{zy} & f_{zz} \end{pmatrix}
+\]
+\textit{Tipp:} Wenn die 2. Ableitungen stetig sind (was in Prüfungen quasi immer so ist), gilt der Satz von Schwarz und $\Hmat$ ist \textbf{symmetrisch} ($\Hmat^T = \Hmat$). \\
+Für die Klassifikation muss $\Hmat$ stets am kritischen Punkt $(x_0, y_0, \dots)$ ausgewertet werden!
+
+\textbf{Totales Differential $df$}:\\
+$df = \nabla f \cdot d\vec{x} = f_x\,dx + f_y\,dy + \dots$
+
+\textbf{Linearisierung (Tangentialebene)}:\\
+$f(\vec{x}) \approx f(\vec{x}_0) + \nabla f(\vec{x}_0)^T (\vec{x} - \vec{x}_0)$
+
+\textbf{Taylor-Approximation 2. Ordnung} ($\Delta \vec{x} = \vec{x} - \vec{x}_0$):\\
+$f(\vec{x}) \approx f(\vec{x}_0) + \nabla f(\vec{x}_0)^T \Delta \vec{x} + \frac{1}{2} \Delta \vec{x}^T \Hmat(\vec{x}_0) \Delta \vec{x}$
+
+\textbf{Richtungsableitung} in Richtung Vektor $\vec{v}$:\\
+$\pd{f}{\hat{v}} = \nabla f \cdot \hat{v} = \norm{\nabla f} \cos(\alpha)$ \quad mit $\alpha = \angle(\nabla f, \hat{v})$\\
+und normiertem Vektor $\hat{v} = \frac{\vec{v}}{\norm{\vec{v}}}$.
+
+\columnbreak
+% ------------------------------------------------------------
+\subsection{Lokale Extrema (ohne Nebenbedingungen)}
+\textbf{1. Stationäre Punkte:} $\nabla f \mustbe \vec{0}$ \\
+\textbf{2. Klassifikation:} Berechne Eigenwerte (EW) $\lambda_i$ aus $\det(\Hmat - \lambda \mathbf{I}) = 0$:
+\textit{(Tipp: Ist $\Hmat$ eine Diagonalmatrix, sind die Diagonaleinträge direkt die Eigenwerte!)}
+\begin{itemize}
+  \item Alle $\lambda_i > 0 \implies$ pos. definit $\to$ \textbf{Lokales Min}
+  \item Alle $\lambda_i < 0 \implies$ neg. definit $\to$ \textbf{Lokales Max}
+  \item $\lambda_i$ mit $+$ und $- \implies$ indefinit $\to$ \textbf{Sattelpunkt} (auch wenn zusätzlich ein $\lambda_i = 0$ ist)
+  \item Ein $\lambda_i = 0$, Rest gleiches Vorzeichen $\implies$ semidefinit $\to$ \textbf{Unklar (Test versagt)}
+\end{itemize}
+
+\textbf{Alternativ: Führende Hauptminoren $|H_k|$}
+(Determinanten der oberen linken $k\times k$ Teilmatrizen von $\Hmat$, siehe Kap. \ref{sec:hauptminoren}):
+\begin{itemize}
+  \item Alle $|H_k| > 0 \implies$ pos. definit $\to$ \textbf{Lokales Min}
+  \item Alternierende Vorzeichen beginnend mit Minus ($|H_1| < 0$, $|H_2| > 0$, $|H_3| < 0, \dots$) $\implies$ neg. definit $\to$ \textbf{Lokales Max}
+  \item Anderes Muster und alle $|H_k| \neq 0$ $\implies$ indefinit $\to$ \textbf{Sattelpunkt} (Kurztest: $|H_2| < 0$ genügt immer)
+  \item Sonst (ein $|H_k| = 0$) $\implies$ \textbf{Unklar}, EW berechnen
+\end{itemize}

@@ -1,0 +1,13 @@
+% Kreuzprodukt C = A x B (Rechte-Hand-Regel)
+\begin{tikzpicture}[scale=0.6, baseline=(O),
+    >={Stealth[length=2.5mm, width=1.5mm]}, vector/.style={very thick, ->}]
+  \coordinate (O) at (0,0);
+  \fill[gray!15] (O) -- (-2.2,-1.8) -- (0.3,-3.0) -- (2.5,-1.2) -- cycle;
+  \draw[gray, dashed] (-2.2,-1.8) -- (0.3,-3.0) -- (2.5,-1.2);
+  \draw[vector, green!60!black] (O) -- (-2.2,-1.8) node[left]  {$\vec{A}$};
+  \draw[vector, cyan!70!blue]   (O) -- (2.5,-1.2)  node[right] {$\vec{B}$};
+  \draw[vector, red!80!black]   (O) -- (0,2.5)     node[above] {$\vec{C} = \vec{A} \times \vec{B}$};
+  % rechte Winkel C-A und C-B
+  \draw[thin] (0,0.45) -- (-0.35,0.17) -- (-0.35,-0.28);
+  \draw[thin] (0,0.45) -- (0.41,0.25)  -- (0.41,-0.2);
+\end{tikzpicture}

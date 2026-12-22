@@ -1,0 +1,58 @@
+\section{Optimierung mit Nebenbedingungen}
+
+% ------------------------------------------------------------
+\subsection{Lagrange \& Geränderte Hesse-Matrix}
+Optimiere $f(\vec{x})$ unter der Nebenbedingung (NB) $g(\vec{x}) = 0$.
+
+\begin{warnbox}
+  \textbf{Prüfungsfalle Lagrange-Vorzeichen:} \\
+  Ob man $\Lag = f + \lambda g$ oder $\Lag = f - \lambda g$ definiert, ist beides mathematisch korrekt. Es dreht am Ende lediglich das Vorzeichen des berechneten $\lambda$ um! (Achtung beim Vergleichen mit Musterlösungen).
+\end{warnbox}
+
+\textbf{Stationarität (Gradient null setzen):} \\
+Leite $\Lag(\vec{x}, \lambda) = f(\vec{x}) + \lambda g(\vec{x})$ nach \textit{allen} Variablen inkl. $\lambda$ ab:
+\[
+  \nabla \Lag
+  = \begin{pmatrix} \Lag_x \\ \Lag_y \\ \Lag_z \\ \Lag_\lambda \end{pmatrix}
+  = \begin{pmatrix} f_x + \lambda g_x \\ f_y + \lambda g_y \\ f_z + \lambda g_z \\ g(x,y,z) \end{pmatrix}
+  \mustbe \begin{pmatrix} 0 \\ 0 \\ 0 \\ 0 \end{pmatrix}
+\]
+Löse dieses Gleichungssystem, um kritische Punkte $(x_0, y_0, z_0, \lambda_0)$ zu finden.
+
+\textbf{Geränderte Hesse-Matrix $\Hbord$} am krit. Punkt auswerten:
+\begin{tightmatrix}
+\[
+  \Hbord_{3\times 3} = \begin{pmatrix} 0 & g_{x} & g_{y} \\ g_{x} & \Lag_{xx} & \Lag_{xy} \\ g_{y} & \Lag_{yx} & \Lag_{yy} \end{pmatrix}, \;
+  \Hbord_{4\times 4} = \begin{pmatrix} 0 & g_{x} & g_{y} & g_{z} \\ g_{x} & \Lag_{xx} & \Lag_{xy} & \Lag_{xz} \\ g_{y} & \Lag_{yx} & \Lag_{yy} & \Lag_{yz} \\ g_{z} & \Lag_{zx} & \Lag_{zy} & \Lag_{zz} \end{pmatrix}
+\]
+\end{tightmatrix}
+\textbf{Klassifikation} (führende Hauptminoren $\Hminor{k}$ von $\Hbord$):
+
+\begin{casebox}{2 Variablen ($3\times 3$)}
+  Prüfe $\Hminor{3}$:
+  \begin{itemize}
+    \item $\Hminor{3} < 0 \implies$ \textbf{Lokales Min}
+    \item $\Hminor{3} > 0 \implies$ \textbf{Lokales Max}
+    \item $\Hminor{3} = 0 \implies$ \textbf{Unklar (Test versagt)}
+  \end{itemize}
+\end{casebox}
+
+\begin{casebox}{3 Variablen ($4\times 4$)}
+  Prüfe $\Hminor{3}$ und $\Hminor{4}$:
+  \begin{itemize}
+    \item Beide $< 0 \implies$ \textbf{Lokales Min}
+    \item $\Hminor{3} > 0$ und $\Hminor{4} < 0 \implies$ \textbf{Lokales Max}
+    \item Anderes Muster (ohne 0) $\implies$ \textbf{Sattelpunkt}
+    \item Ein Minor $= 0 \implies$ \textbf{Unklar (Test versagt)}
+  \end{itemize}
+\end{casebox}
+
+\begin{casebox}{Allgemein ($n$ Var., $m$ NB)}
+  Prüfe die letzten $n-m$ führenden Hauptminoren $\Hminor{2m+1}$ bis $\Hminor{n+m}$:
+  \begin{itemize}
+    \item Alle haben Vorzeichen $(-1)^m \implies$ \textbf{Lokales Min}
+    \item Alternierend, ab $(-1)^{m+1} \implies$ \textbf{Lokales Max}
+    \item Anderes Muster (ohne 0) $\implies$ \textbf{Sattelpunkt}
+    \item Ein relevanter Minor $= 0 \implies$ \textbf{Unklar}
+  \end{itemize}
+\end{casebox}

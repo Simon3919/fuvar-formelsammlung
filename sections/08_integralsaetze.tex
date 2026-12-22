@@ -1,0 +1,19 @@
+\section{Integralsätze (Gauss \& Stokes)}
+
+% ------------------------------------------------------------
+\subsection[2D (Fläche in der xy-Ebene)]{2D (Fläche in der $xy$-Ebene)}
+Vektorfeld $\vec{A} = (A_x, A_y)^T$, $\partial S$ im Gegenuhrzeigersinn. \\
+\textbf{Fluss nach aussen} ($\hat{n}$ zeigt aus $S$ heraus):
+\[ \oint_{\partial S} \vec{A} \cdot \hat{n} \,ds = \iint_S (\nabla \cdot \vec{A}) \,dx\,dy = \iint_S (\partial_x A_x + \partial_y A_y) \,dx\,dy \]
+\textbf{Zirkulation} (Satz von Green = Stokes in 2D):
+\[ \oint_{\partial S} \vec{A} \cdot d\vec{r} = \iint_S (\nabla \times \vec{A})_z \,dx\,dy = \iint_S (\partial_x A_y - \partial_y A_x) \,dx\,dy \]
+
+% ------------------------------------------------------------
+\subsection{3D (Volumen \& Raumflächen)}
+\textbf{Gauss (Divergenzsatz -- Hüllenfluss):}
+\[ \oint_{\partial V} \vec{A} \cdot d\vec{S} = \iiint_V (\nabla \cdot \vec{A}) \,dV \]
+(Fluss durch geschlossene Oberfläche $\partial V$ = Divergenz im Volumen).
+
+\textbf{Stokes (Rotationssatz -- Zirkulation):}
+\[ \oint_{\partial S} \vec{A} \cdot d\vec{r} = \iint_S (\nabla \times \vec{A}) \cdot d\vec{S} \]
+(Zirkulation entlang geschlossener Kurve $\partial S$ = Fluss der Rotation durch die aufgespannte Fläche $S$).

@@ -1,0 +1,73 @@
+\section{Transformationen \& Metrik}
+
+% ------------------------------------------------------------
+\subsection{Wechsel von Koordinatensystemen}
+\textbf{Skalarfelder:} $f(x,y) \to f(r,\varphi)$ durch direktes Einsetzen von $x=r\cos\varphi$, $y=r\sin\varphi$. \\
+\textbf{Vektorfelder:} Bei $\vec{v}(x,y)$ muss man zusätzlich die Basisvektoren rotieren!
+$\vec{v}_{\text{polar}} = R(\varphi)^{-1} \vec{v}(x(r,\varphi), y(r,\varphi))$ mit Rotationsmatrix $R$.
+
+% ------------------------------------------------------------
+\subsection[Jacobi-Matrix J]{Jacobi-Matrix $J$}
+Transformation $T: \vec{u} \in \R^n \to \vec{x}(\vec{u}) \in \R^m$. Inputvektor $\vec{u}$ ($n$-dimensional), Outputvektor $\vec{x}$ ($m$-dimensional).
+Die Jacobi-Matrix $J_T$ ist eine $\mathbf{m \times n}$ Matrix (Zeilen = $m$, Spalten = $n$):
+\[
+  J_T
+  = \begin{pmatrix} \pd{x_1}{u_1} & \dots & \pd{x_1}{u_n} \\ \vdots & \ddots & \vdots \\ \pd{x_m}{u_1} & \dots & \pd{x_m}{u_n} \end{pmatrix}
+  = \begin{pmatrix} | & & | \\ \partial_{u_1}\vec{x} & \dots & \partial_{u_n}\vec{x} \\ | & & | \end{pmatrix}
+\]
+\textit{Umkehrabbildung ($n=m$):} $J_{\vec{x}(\vec{u})} = \left( J_{\vec{u}(\vec{x})} \right)^{-1}$ \\
+$\implies \det(J_{\vec{x}(\vec{u})}) = \frac{1}{\det ( J_{\vec{u}(\vec{x})} )}$
+
+\begin{recipebox}{Beispiel 2D $\to$ 2D: Polarkoordinaten}
+  Transformation $T: (r, \varphi) \to (x, y)$ mit $x = r \cos\varphi$, $y = r \sin\varphi$. \\
+  $\vec{u} = \begin{pmatrix} r \\ \varphi \end{pmatrix}$, $\vec{x} = \begin{pmatrix} r \cos\varphi \\ r \sin\varphi \end{pmatrix} \implies$ \\
+  $J_T = \begin{pmatrix} \partial_r x & \partial_\varphi x \\ \partial_r y & \partial_\varphi y \end{pmatrix} = \begin{pmatrix} \cos\varphi & -r \sin\varphi \\ \sin\varphi & r \cos\varphi \end{pmatrix}$
+\end{recipebox}
+
+% ------------------------------------------------------------
+\subsection[Metrischer Tensor G (1. Fundamentalform)]{Metrischer Tensor $\Gmat$ (1. Fundamentalform)}
+\label{sub:metrik}
+Unabhängig von der Dimension $m$ des Zielraums ist der metrische Tensor \textbf{immer} eine quadratische $\mathbf{n \times n}$ Matrix:
+\[ \Gmat = (g_{ij}) = J_T^T J_T \]
+\begin{warnbox}
+  \textbf{Achtung Notation:} Um Fehler zu vermeiden, wird der Tensor bzw. seine Matrix hier als $\Gmat$ bezeichnet. In Prüfungen wird der Tensor jedoch meist als $(g_{ij})$ notiert! Verwechsle also nicht die Matrix $(g_{ij})$ mit einem einzelnen Element $g_{ij}$.
+\end{warnbox}
+Die Elemente $g_{ij}$ (für Indizes $i,j \in \{1, \dots, n\}$) sind Skalarprodukte der Basisvektoren:
+\[
+  g_{ij} = \pd{\vec{x}}{u_i} \cdot \pd{\vec{x}}{u_j}, \quad
+  \Gmat_{2\times 2} = \begin{pmatrix} \vec{x}_{u_1} \cdot \vec{x}_{u_1} & \vec{x}_{u_1} \cdot \vec{x}_{u_2} \\ \vec{x}_{u_2} \cdot \vec{x}_{u_1} & \vec{x}_{u_2} \cdot \vec{x}_{u_2} \end{pmatrix}
+\]
+\begin{itemize}
+  \item \textbf{Längentreue:} $\Gmat = \mathbf{I}$ (Einheitsmatrix)
+  \item \textbf{Flächentreue:} $\det(\Gmat) = 1$
+  \item \textbf{Winkeltreue:} $\Gmat = \begin{pmatrix} g_{11} & 0 \\ 0 & g_{22} \end{pmatrix}$ mit $g_{11} = g_{22}$ (konforme Abbildung)
+\end{itemize}
+
+% ------------------------------------------------------------
+\subsection[Verzerrungen \& Elemente (ds, dx)]{Verzerrungen \& Elemente ($ds, d\vec{x}$)}
+\label{sub:verzerrung}
+\begin{itemize}
+  \item \textbf{Längenverzerrung:} Die Verzerrung in Richtung $u_i$ entspricht der Norm der $i$-ten Spalte $\vec{j}_i$ von $J_T$:
+    \[ \left\lVert \pd{\vec{x}}{u_i} \right\rVert = \norm{\vec{j}_i} = \sqrt{g_{ii}} \]
+  \item \textbf{Quadratisches Längenelement ($ds^2$):} Allgemein:
+    \[ ds^2 = d\vec{u}^T \Gmat \, d\vec{u} \]
+    2D: $ds^2 = \begin{pmatrix} du & dv \end{pmatrix} \begin{pmatrix} g_{11} & g_{12} \\ g_{21} & g_{22} \end{pmatrix} \begin{pmatrix} du \\ dv \end{pmatrix}$ \\
+    $\implies ds = \sqrt{g_{11}\, du^2 + 2 g_{12}\, du\, dv + g_{22}\, dv^2}$
+  \item \textbf{Flächen-/Volumenverzerrung} (hier ist $d\vec{x}$ das skalare Flächen-/Volumenelement, z.B. $dx\,dy$):
+    \begin{itemize}
+      \item \textbf{Fall $\mathbf{n = m}$:} Gleiche Dimension (z.B. Volumen zu Volumen):
+        \[ d\vec{x} = |\det(J_T)| \, d\vec{u} = \sqrt{\det(\Gmat)} \, d\vec{u} \]
+      \item \textbf{Fall $\mathbf{n < m}$:} Klein in Gross (z.B. 2D-Fläche in 3D-Raum):
+        \[ d\vec{x} = \sqrt{\det(\Gmat)} \, d\vec{u} \]
+      \item \textbf{Fall $\mathbf{n > m}$:} Gross auf Klein (z.B. Projektion):
+        \[ \det(\Gmat) = 0 \implies d\vec{x} = 0 \]
+        \textit{Prüfungstipp:} Konstante Variablen weglassen, bis $n \le m$ gilt!
+    \end{itemize}
+\end{itemize}
+
+% ------------------------------------------------------------
+\subsection{Verkettung von Transformationen (Doppel-T.)}
+\label{sub:verkettung}
+Gibt es zwei Transformationen $\gamma \to \vec{u}(\gamma)$ und $\vec{u} \to \vec{x}(\vec{u})$, kann man den metrischen Tensor direkt von $\gamma$ nach $\vec{x}$ berechnen. Es gilt die Kettenregel $J_{\vec{x}(\gamma)} = J_{\vec{x}(\vec{u})} J_{\vec{u}(\gamma)}$. Daraus folgt für $\Gmat_\gamma$:
+\[ \Gmat_\gamma = J_{\vec{u}(\gamma)}^T \, \Gmat_{\vec{u}} \, J_{\vec{u}(\gamma)} \]
+\textit{Hinweis:} Danach muss $\vec{u}$ komplett durch $\gamma$ ersetzt werden, damit $J$ und $\Gmat$ reine Funktionen von $\gamma$ sind.

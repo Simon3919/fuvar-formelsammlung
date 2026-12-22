@@ -1,0 +1,82 @@
+\section{Kochrezepte: Algorithmen \& ML}
+
+% ------------------------------------------------------------
+\subsection{Support Vector Machine (SVM)}
+\textbf{Ziel:} Maximiere den Abstand (Margin) $\frac{2}{\norm{\vec{w}}}$ zwischen zwei Klassen $y_i \in \{-1, 1\}$ mit einer trennenden Hyperebene $\vec{w}^T \vec{x} + b = 0$.
+Dabei muss für die Lagrange-Multiplikatoren (Gewichte der Datenpunkte) zwingend $\alpha_i \ge 0$ gelten.
+
+\textbf{Kernel-Matrix $\mathbf{K}$:} Elemente $K_{ij} = \vec{x}_i \cdot \vec{x}_j$. Mit Kernel-Trick: $K_{ij} = \phi(\vec{x}_i) \cdot \phi(\vec{x}_j)$.
+
+\textbf{Klassifikation:} Für neuen Punkt $\vec{x}_{\text{neu}}$: $f(\vec{x}_{\text{neu}}) = \vec{w}^T \vec{x}_{\text{neu}} + b$. Klasse ist $y_{\text{neu}} = \sign(f(\vec{x}_{\text{neu}}))$.
+
+\begin{center}
+  \input{figures/svm_margin}
+\end{center}
+
+\begin{recipebox}[breakable]{Schritt-für-Schritt zur SVM-Lösung}
+  \textbf{1. Aufstellen:} Irrelevante Punkte (weit weg) erhalten $\alpha_i = 0$. Maximiere das duale Problem $L(\vec{\alpha})$ mit NB $\sum_j \alpha_j y_j = 0$:
+  \[ L(\vec{\alpha}) = \sum_{j} \alpha_j - \frac{1}{2} \sum_{i,j} \alpha_i \alpha_j y_i y_j K_{ij} \]
+  \textbf{2. Gleichungssystem (2 korrekte Wege):} Da die $\alpha_i$ über $\sum_j \alpha_j y_j = 0$ gekoppelt sind, darf $L$ \textit{nicht} einfach ohne NB abgeleitet werden.
+
+  \begin{casebox}{Weg A: Substitution}
+    \begin{enumerate}[leftmargin=*, label=\arabic*.]
+      \item Drücke ein $\alpha$ über die NB aus (z.B. $\alpha_1 = - \frac{1}{y_1} \sum_{j \neq 1} \alpha_j y_j$).
+      \item Ersetze $\alpha_1$ überall in $L$, um eine Funktion $\tilde{L}$ ohne NB zu erhalten:
+        \[ L(\alpha_1, \dots, \alpha_n) \xrightarrow[\text{via NB}]{\text{ersetze } \alpha_1} \tilde{L}(\alpha_2, \dots, \alpha_n) \]
+      \item Setze den Gradienten von $\tilde{L}$ null und löse das LGS nach den freien Variablen:
+        \[
+          \nabla \tilde{L} = \begin{pmatrix} \pd{\tilde{L}}{\alpha_2} \\ \vdots \\ \pd{\tilde{L}}{\alpha_n} \end{pmatrix}
+          \mustbe \vec{0} \implies \text{Löse nach } \alpha_2, \dots, \alpha_n
+        \]
+      \item Berechne abschliessend $\alpha_1$ aus der anfänglichen Gleichung.
+    \end{enumerate}
+  \end{casebox}
+
+  \begin{casebox}{Weg B: Lagrange mit $\lambda$}
+    \begin{enumerate}[leftmargin=*, label=\arabic*.]
+      \item Erweitere das Problem additiv um die NB: $\Lag(\vec{\alpha}, \lambda) = L(\vec{\alpha}) + \lambda \sum_j \alpha_j y_j$
+      \item Bilde den Gradienten nach allen aktiven $\alpha_k$ und $\lambda$, und setze ihn auf $\vec{0}$:
+        \[
+          \nabla \Lag
+          = \begin{pmatrix} \pd{\Lag}{\alpha_1} \\ \vdots \\ \pd{\Lag}{\alpha_n} \\[0.6ex] \pd{\Lag}{\lambda} \end{pmatrix}
+          = \begin{pmatrix}
+              1 - \sum_i \alpha_i y_i y_1 K_{i1} + \lambda y_1 \\
+              \vdots \\
+              1 - \sum_i \alpha_i y_i y_n K_{in} + \lambda y_n \\[0.6ex]
+              \sum_j \alpha_j y_j
+            \end{pmatrix}
+          \mustbe \vec{0}
+        \]
+      \item Löse dieses lineare Gleichungssystem nach $\alpha_1, \dots, \alpha_n$ und $\lambda$ auf. (Kontrolle: $b = -\lambda$)
+    \end{enumerate}
+  \end{casebox}
+
+  \textbf{Kontrolle:} Alle $\alpha_i \ge 0$? Sonst andere Punkte als Stützvektoren wählen. \\
+  \textbf{3. Gewichtsvektor $\vec{w}$:} $\vec{w} = \sum_{j} \alpha_j y_j \vec{x}_j$. \\
+  \textbf{4. Bias $b$:} Wähle \textbf{einen aktiven Stützvektor} $\vec{x}_k$ ($\alpha_k > 0$): $b = y_k - \vec{w}^T \vec{x}_k$.
+\end{recipebox}
+
+\columnbreak
+% ------------------------------------------------------------
+\subsection{Mittelwert \& Median (Distanzen optimieren)}
+Datenpunkte $\vec{p}_j$ mit Gewichten $w_j > 0$.
+
+\textbf{Gewichteter Mittelwert / Weighted Mean (Summe quadrierter Distanzen minimieren):} \\
+$f(\vec{x}) = \sum_j w_j \norm{\vec{x} - \vec{p}_j}^2 \to \min \implies \vec{x} = \frac{\sum_j w_j \vec{p}_j}{\sum_j w_j}$
+
+\textbf{Geometrischer Median (Summe euklidischer Distanzen minimieren):} \\
+Ziel: Punkt $\vec{x}$ finden, der $f(\vec{x}) = \sum_j w_j \norm{\vec{x} - \vec{p}_j}$ minimiert.
+Die Stationaritätsbedingung verlangt, dass der Gradient null wird:
+\[ \nabla f(\vec{x}) = \sum_{j} w_j \frac{\vec{x} - \vec{p}_j}{\norm{\vec{x} - \vec{p}_j}} \mustbe \vec{0} \]
+Da dies in der Regel nicht analytisch auflösbar ist, nutzt man den Weiszfeld-Algorithmus zur schrittweisen Annäherung:
+
+\begin{recipebox}{Lösungsvorgehen Weiszfeld-Iteration}
+  \begin{enumerate}[leftmargin=*, label=\arabic*.]
+    \item Wähle einen Startwert $\vec{x}^{(0)}$, z.B. den gewichteten Mittelwert. \textbf{Nicht} exakt einen Datenpunkt wählen, sonst ist $d_j^{(0)} = 0$ (Division durch 0)!
+    \item Berechne für jeden Punkt $\vec{p}_j$ den aktuellen Abstand $d_j^{(k)} = \norm{\vec{x}^{(k)} - \vec{p}_j}$.
+    \item Berechne den neuen iterierten Punkt $\vec{x}^{(k+1)}$:
+      \[ \vec{x}^{(k+1)} = \frac{ \sum_{j} \left( \frac{w_j}{d_j^{(k)}} \cdot \vec{p}_j \right) }{ \sum_{j} \frac{w_j}{d_j^{(k)}} } \]
+      (Jeder Punkt zieht an $\vec{x}$ mit einer Stärke antiproportional zur aktuellen Distanz.)
+    \item Wiederhole 2.--3., bis sich $\vec{x}^{(k)}$ kaum mehr ändert.
+  \end{enumerate}
+\end{recipebox}

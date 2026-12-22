@@ -1,0 +1,46 @@
+\section{DGL \& Maxwell}
+
+\begin{tipbox}
+  \textbf{Prüfungstexte übersetzen:} \\
+  \zitat{$u$ ist \textbf{unabhängig} von $x$} $\implies$ Erste Ableitung ist null: $\partial_x u = 0$ \\
+  \zitat{$u$ ist \textbf{linear abhängig} von $x$} $\implies$ Zweite Ableitung ist null: $\partial_{xx} u = 0$
+\end{tipbox}
+
+% ------------------------------------------------------------
+\subsection{1D-Wellengleichung (d'Alembert)}
+\[ \frac{1}{c^2}\pdd{u}{t} - \pdd{u}{x} = 0 \]
+mit Anfangsbedingungen: Auslenkung $u(x,0) = f(x)$ und Geschwindigkeit $u_t(x,0) = g(x)$.
+
+\begin{recipebox}{Lösungsformel von d'Alembert ($x \in \R$)}
+  \[ u(x,t) = \frac{1}{2}\bigl[f(x+ct) + f(x-ct)\bigr] + \frac{1}{2c}\int_{x-ct}^{x+ct} g(s) \,ds \]
+  \textit{Prüfungstipp:} Die d'Alembert-Formel ist eine mathematisch bewiesene, allgemeine Lösung. In der Prüfung muss die Erfüllung der DGL hiermit nicht mehr nachgewiesen werden (ausser es ist explizit gefragt).
+\end{recipebox}
+
+% ------------------------------------------------------------
+\subsection{Elektromagnetische Wellen (Raumzeit)}
+Ebene Welle $\vec{E}(x,t) = \vec{E}_m \cos(\omega t - \beta x)$. \\
+Phase $\omega t - \beta x = \text{const}$.
+$\omega$: zeitliche Kreisfrequenz ($\frac{2\pi}{T}$), $\beta$: Wellenzahl ($\frac{2\pi}{\lambda}$). \\
+Ausbreitungsrichtung: $+x$ (wegen $- \beta x$). \\
+Verschiebung in Richtung $x$ nach Zeit $t$: $\Delta x = \frac{\omega}{\beta}t$.
+
+% ------------------------------------------------------------
+\subsection{Maxwell-Gleichungen}
+\textbf{Dynamik im Vakuum (free space), mit Quellen $\rho$, $\vec{J}$:}
+\[ \nabla \cdot \vec{E} = \frac{\rho}{\varepsilon_0} \quad \text{und} \quad \nabla \cdot \vec{B} = 0 \]
+\[ \nabla \times \vec{E} = -\pd{\vec{B}}{t} \quad \text{(Induktionsgesetz)} \]
+\[ \nabla \times \vec{B} = \mu_0 \vec{J} + \mu_0 \varepsilon_0 \pd{\vec{E}}{t} \quad \text{(Ampère-Maxwell)} \]
+
+% ------------------------------------------------------------
+\subsection{Laplace- \& Poisson-Gleichung}
+\textbf{Poisson:} $\Delta u = \rho(\vec{x})$ (mit Quellen). \quad \textbf{Laplace:} $\Delta u = 0$ (quellenfrei). \\
+Elektrostatik: $\vec{E} = -\nabla u \implies \Delta u = -\frac{\rho}{\varepsilon_0}$ (Vorzeichen!)
+
+\begin{recipebox}{Lösungsvorgehen (Laplace/Poisson)}
+  \begin{enumerate}[leftmargin=*, label=\arabic*.]
+    \item Wähle aus Kap. \ref{sec:operatoren} den passenden Laplace-Operator (z.B. $\Delta u = \frac{1}{r}\partial_r(r\, \partial_r u)$ in Zyl.-Koord. für reines $u(r)$).
+    \item Gleichsetzen: $\Delta u = \rho$ oder $=0$.
+    \item Schrittweise integrieren (nach $\partial_r$ auflösen, beide Seiten nach $r$ integrieren, dabei Integrationskonstanten $C_1, C_2$ hinzufügen).
+    \item Randbedingungen (z.B. $u(R)=0$) einsetzen, um $C_1, C_2$ zu finden.
+  \end{enumerate}
+\end{recipebox}

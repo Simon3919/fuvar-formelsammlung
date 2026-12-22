@@ -1,0 +1,33 @@
+% --- Farben -------------------------------------------------
+\definecolor{sectbg}{RGB}{200,200,200}
+\definecolor{highlightbg}{RGB}{250,240,230}
+\definecolor{highlightborder}{RGB}{200,100,0}
+\definecolor{warningbg}{RGB}{255,240,240}
+\definecolor{warningborder}{RGB}{200,50,50}
+
+% --- Abstaende ----------------------------------------------
+\linespread{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5ex plus 0.2ex minus 0.1ex}
+\raggedbottom
+\pagestyle{empty}
+\setlist{nosep, leftmargin=1.2em}
+
+% --- Spalten ------------------------------------------------
+\raggedcolumns
+\setlength{\columnsep}{0.6cm}
+\setlength{\columnseprule}{0.4pt}
+\def\columnseprulecolor{\color{gray}}
+
+% --- Titel: \section als graue Box, \subsection mit Linie ---
+\titleformat{\section}{}{}{0pt}{%
+  \begin{tcolorbox}[sheetbox, nobeforeafter, colback=sectbg, colframe=gray,
+      top=1.5pt, bottom=1.5pt, fontupper=\large\bfseries]
+    \thesection.\ #1
+  \end{tcolorbox}}
+\titlespacing*{\section}{0pt}{2ex plus 0.5ex minus .5ex}{1ex plus .2ex}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}{\thesubsection}{0.5em}{#1}
+  [{\titlerule[0.6pt]}]
+\titlespacing*{\subsection}{0pt}{1.5ex plus 0.5ex minus .2ex}{1ex plus .2ex}

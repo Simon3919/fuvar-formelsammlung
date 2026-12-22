@@ -1,0 +1,18 @@
+\section{Koordinatensysteme (Definitionen)}
+\textit{Hinweis:} Physik-Konvention: $\theta$ = Polarwinkel, $\phi$ = Azimut.
+
+% ------------------------------------------------------------
+\subsection[Zylinderkoordinaten]{Zylinderkoordinaten $(r, \varphi, z)$}
+$x = r \cos\varphi, \quad y = r \sin\varphi, \quad z = z$ \\
+Grenzen: $r \ge 0, \quad \varphi \in [0, 2\pi), \quad z \in \R$ \\
+Jacobi: $\det(J) = r$, \quad Volumen: $dV = r \,dr \,d\varphi \,dz$ \\
+Metrik: $ds^2 = dr^2 + r^2\, d\varphi^2 + dz^2$ \\
+\textbf{Polarkoordinaten (2D):} $z = \text{const} \implies dz = 0$ \\
+Metrik: $ds^2 = dr^2 + r^2\, d\varphi^2$, Fläche: $dA = r \,dr \,d\varphi$
+
+% ------------------------------------------------------------
+\subsection[Kugelkoordinaten (sphärisch)]{Kugelkoordinaten / Sphärisch $(r, \theta, \phi)$}
+$x = r \sin\theta \cos\phi, \quad y = r \sin\theta \sin\phi, \quad z = r \cos\theta$ \\
+Grenzen: $r \ge 0, \quad \theta \in [0, \pi], \quad \phi \in [0, 2\pi)$ \\
+Jacobi: $\det(J) = r^2 \sin\theta$, \quad Volumen: $dV = r^2 \sin\theta \,dr \,d\theta \,d\phi$ \\
+Metrik: $ds^2 = dr^2 + r^2\, d\theta^2 + r^2 \sin^2\theta\, d\phi^2$

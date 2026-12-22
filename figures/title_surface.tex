@@ -1,0 +1,17 @@
+% Titelbild: Flaeche mit zwei lokalen Maxima und einem Sattelpunkt
+\begin{tikzpicture}
+  \begin{axis}[
+    view={45}{35}, width=6.4cm, height=4.9cm,
+    xmin=-2.5, xmax=2.5, ymin=-2.5, ymax=2.5, zmin=0, zmax=3.5,
+    xtick={-2,0,2}, ytick={-2,0,2}, ztick={0,1,2,3},
+    xlabel={$x$}, ylabel={$y$}, zlabel={$f(x,y)$},
+    ticklabel style={font=\tiny}, label style={font=\scriptsize},
+    zlabel style={rotate=-90, at={(ticklabel* cs:1.0)}, anchor=south},
+    tick align=outside, axis lines=left,
+    colormap={sheet}{color(0)=(highlightbg) color(1)=(sectbg) color(2)=(highlightborder)},
+  ]
+    \addplot3[surf, domain=-2.5:2.5, domain y=-2.5:2.5, samples=28,
+      faceted color=black!70, line width=0.1pt]
+      {3*exp(-(x+0.5)^2 - (y+0.5)^2) + 1.8*exp(-(x-1)^2 - (y-1)^2)};
+  \end{axis}
+\end{tikzpicture}

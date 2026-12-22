@@ -1,0 +1,18 @@
+% Fuehrende Hauptminoren |H_1|, |H_2|, |H_3|
+\begin{tikzpicture}[box/.style={thick, rounded corners=1.5pt}]
+  \matrix (m) [matrix of math nodes, left delimiter=(, right delimiter=),
+      nodes={minimum width=2.1em, minimum height=1.7em, inner sep=1pt, anchor=center},
+      column sep=0.5em, row sep=0.45em] {
+    h_{11} & h_{12} & h_{13} \\
+    h_{21} & h_{22} & h_{23} \\
+    h_{31} & h_{32} & h_{33} \\
+  };
+  \draw[box, red!85!black]     (m-1-1.north west) rectangle (m-1-1.south east);
+  \draw[box, blue!85!black]    ([shift={(-0.07,0.07)}]m-1-1.north west) rectangle ([shift={(0.03,-0.03)}]m-2-2.south east);
+  \draw[box, green!45!black]   ([shift={(-0.14,0.14)}]m-1-1.north west) rectangle ([shift={(0.06,-0.06)}]m-3-3.south east);
+  \begin{scope}[right]
+    \node[red!85!black]   at ([xshift=1.4em]m.east |- m-1-1) {$|H_1| = h_{11}$};
+    \node[blue!85!black]  at ([xshift=1.4em]m.east |- m-2-2) {$|H_2| = h_{11}h_{22} - h_{12}h_{21}$};
+    \node[green!45!black] at ([xshift=1.4em]m.east |- m-3-3) {$|H_3| = \det(\mathbf{H}_{3\times 3})$};
+  \end{scope}
+\end{tikzpicture}
